@@ -1,0 +1,34 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    container_name: p6-front
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+    container_name: p6-back
+    ports:
+      - "8080:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - MONGO_URI=mongodb://mongo:27017/workshopsdb
+      - CORS_ORIGIN=http://localhost:8080
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: p6-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
